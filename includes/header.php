@@ -13,8 +13,8 @@
     <p><?= SLOGAN ?></p>
 </header>
 <nav>
-    <?php foreach ($menu as $lien => $nom): ?>
-        <a href="<?= $lien ?>" class="<?= $lien == $page ? 'actif' : '' ?>"><?= $nom ?></a>
+    <?php foreach (($menu ?? []) as $lien => $nom): ?>
+        <a href="<?= $lien ?>" class="<?= $lien === $page ? 'actif' : '' ?>"><?= e($nom) ?></a>
     <?php endforeach; ?>
 </nav>
-<main></main>
+<main>
