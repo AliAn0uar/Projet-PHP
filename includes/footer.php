@@ -1,3 +1,4 @@
+</main>
 <footer>
     <p>&copy; <?= date("Y") ?> - <?= NOM_SITE ?>. Tous droits réservés.</p>
     <p>

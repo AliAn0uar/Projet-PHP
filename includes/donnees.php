@@ -11,10 +11,10 @@ $livres = [
     ],
     [
         "id" => 2,
-        "titre" => "L'Étranger",
-        "auteur" => "Albert Camus",
-        "categorie" => "Littérature",
-        "annee" => 1942,
+        "titre" => "The Art Of War",
+        "auteur" => "Sun Tzu",
+        "categorie" => "Military Art",
+        "annee" => 5,
         "exemplaires" => 2,
         "nouveau" => false
     ],

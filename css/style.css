@@ -217,3 +217,12 @@ footer {
     color: #666666;
     font-size: 14px;
 }
+.erreur {
+    display: block;
+    background-color: #f9ecec;
+    border-left: 4px solid #7b1e1e;
+    color: #5a1414;
+    padding: 8px 12px;
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
