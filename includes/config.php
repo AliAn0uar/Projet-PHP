@@ -11,5 +11,5 @@ $menu = [
     "apropos.php"   => "À propos",
     "contact.php"   => "Contact",
 ];
-
+?>
    
