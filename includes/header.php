@@ -16,5 +16,11 @@
     <?php foreach (($menu ?? []) as $lien => $nom): ?>
         <a href="<?= $lien ?>" class="<?= $lien === $page ? 'actif' : '' ?>"><?= e($nom) ?></a>
     <?php endforeach; ?>
+
+    <?php if (isset($_SESSION['utilisateur'])): ?>
+        <a href="deconnexion.php">Déconnexion (<?= e($_SESSION['utilisateur']['nom']) ?>)</a>
+    <?php else: ?>
+        <a href="connexion.php">Connexion</a>
+    <?php endif; ?>
 </nav>
 <main>

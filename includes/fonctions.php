@@ -61,3 +61,30 @@ function trouverLivre($livres, $id) {
     }
     return null;
 }
+//Chercher avec email
+function trouverUtilisateur($users, $email) {
+    foreach ($users as $u) {
+        if ($u['email'] == $email) {
+            return $u;
+        }
+    }
+    return false;
+}
+
+//Enregistrer 
+function connecter($users) {
+    $_SESSION['utilisateur'] = $users;
+}
+
+//Verifier 
+function utilisateurConnecte() {
+    if (isset($_SESSION['utilisateur'])) {
+        return $_SESSION['utilisateur'];
+    }
+    return false;
+}
+
+//Deconnecter 
+function deconnecter() {
+    unset($_SESSION['utilisateur']);
+}

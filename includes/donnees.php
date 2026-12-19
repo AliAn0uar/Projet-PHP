@@ -46,3 +46,15 @@ $livres = [
         "nouveau" => true
     ]
 ];
+$users = [
+    [
+        "nom" => "Étudiant",
+        "email" => "etudiant@gmail.ma",
+        "mot_de_passe" => "1234"
+    ],
+    [
+        "nom" => "Admin",
+        "email" => "admin@gmail.ma",
+        "mot_de_passe" => "admin123"
+    ]
+];
