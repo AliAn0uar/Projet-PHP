@@ -1,73 +1,67 @@
 <?php
-require_once __DIR__ . '/includes/config.php';
-require_once __DIR__ . '/includes/donnees.php';
-require_once __DIR__ . '/includes/fonctions.php';
+require_once 'includes/config.php';
+require_once 'includes/fonctions.php';
+require_once 'includes/requetes.php';
 
 $titrePage = "Catalogue";
 
-$toutesCategories = categories($livres);
-$categorieChoisie = $_GET["categorie"] ?? "";
-$motCle = trim($_GET["q"] ?? "");
+$par_page = 5;
+$total = compterLivres($pdo);
+$nb_pages = ceil($total / $par_page);
 
-if (!in_array($categorieChoisie, $toutesCategories, true)) {
-    $categorieChoisie = "";
+if (isset($_GET['page'])) {
+    $page = (int) $_GET['page'];
+} else {
+    $page = 1;
 }
 
-$livresAffiches = $livres;
-if ($motCle !== "") {
-    $livresAffiches = rechercherLivres($livresAffiches, $motCle);
+if ($page < 1) {
+    $page = 1;
+}
+if ($page > $nb_pages && $nb_pages > 0) {
+    $page = $nb_pages;
 }
 
-$categoriesAffichees = $categorieChoisie !== "" ? [$categorieChoisie] : $toutesCategories;
+$debut = ($page - 1) * $par_page;
+$livres = listerLivres($pdo, $par_page, $debut);
 
-require __DIR__ . '/includes/header.php';
+require 'includes/header.php';
 ?>
 
 <h2>Catalogue</h2>
+<p><?= $total ?> livres disponibles</p>
 
-<form method="get" class="recherche">
-    <input type="search" name="q" value="<?= e($motCle) ?>" placeholder="Titre ou auteur...">
-    <?php if ($categorieChoisie !== ""): ?>
-        <input type="hidden" name="categorie" value="<?= e($categorieChoisie) ?>">
-    <?php endif; ?>
-    <button type="submit">Rechercher</button>
-</form>
+<table>
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Catégorie</th>
+            <th>Année</th>
+            <th>Exemplaires</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($livres as $livre): ?>
+            <tr>
+                <td><a href="livre.php?id=<?= $livre['id'] ?>"><?= e($livre['titre']) ?></a></td>
+                <td><?= e($livre['auteur']) ?></td>
+                <td><?= e($livre['categorie']) ?></td>
+                <td><?= $livre['annee'] ?></td>
+                <td><?= $livre['exemplaires'] ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
 
-<p class="filtres">
-    <a href="catalogue.php" class="<?= $categorieChoisie === "" ? "actif" : "" ?>">Toutes</a>
-    <?php foreach ($toutesCategories as $categorie): ?>
-        <a href="catalogue.php?categorie=<?= urlencode($categorie) ?>"
-           class="<?= $categorie === $categorieChoisie ? "actif" : "" ?>"><?= e($categorie) ?></a>
-    <?php endforeach; ?>
-</p>
+<div class="pagination">
+    <?php for ($i = 1; $i <= $nb_pages; $i++): ?>
+        <?php if ($i == $page): ?>
+            <strong><?= $i ?></strong>
+        <?php else: ?>
+            <a href="catalogue.php?page=<?= $i ?>"><?= $i ?></a>
+        <?php endif; ?>
+    <?php endfor; ?>
+</div>
 
-<?php if ($motCle !== ""): ?>
-    <p><?= count($livresAffiches) ?> résultat(s) pour « <?= e($motCle) ?> » - <a href="catalogue.php">effacer</a></p>
-<?php endif; ?>
-
-<?php foreach ($categoriesAffichees as $categorie): ?>
-    <?php $livresCategorie = livresParCategorie($livresAffiches, $categorie); ?>
-    <?php if (count($livresCategorie) > 0): ?>
-        <h3><?= e($categorie) ?></h3>
-        <table>
-            <thead>
-                <tr><th>Titre</th><th>Auteur</th><th>Annee</th><th>Disponibilite</th></tr>
-            </thead>
-            <tbody>
-            <?php foreach ($livresCategorie as $livre): ?>
-                <tr>
-                    <td>
-                        <a href="livre.php?id=<?= $livre["id"] ?>"><?= e($livre["titre"]) ?></a>
-                        <?php if ($livre["nouveau"]): ?><span class="badge">Nouveau</span><?php endif; ?>
-                    </td>
-                    <td><?= e($livre["auteur"]) ?></td>
-                    <td><?= $livre["annee"] ?></td>
-                    <td><?= libelleDisponibilite($livre["exemplaires"]) ?></td>
-                </tr>
-            <?php endforeach; ?>
-            </tbody>
-        </table>
-    <?php endif; ?>
-<?php endforeach; ?>
-
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require 'includes/footer.php'; ?>

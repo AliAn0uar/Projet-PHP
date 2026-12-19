@@ -1,7 +1,7 @@
 <?php
 
 function e($texte) {
-    return htmlspecialchars((string)$texte, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
 
 function champ($valeur) {
@@ -53,14 +53,7 @@ function livresParCategorie($livres, $categorie) {
     return $resultat;
 }
 
-function trouverLivre($livres, $id) {
-    foreach ($livres as $livre) {
-        if ($livre['id'] === $id) {
-            return $livre;
-        }
-    }
-    return null;
-}
+
 //Chercher avec email
 function trouverUtilisateur($users, $email) {
     foreach ($users as $u) {
@@ -87,4 +80,28 @@ function utilisateurConnecte() {
 //Deconnecter 
 function deconnecter() {
     unset($_SESSION['utilisateur']);
+}
+
+
+
+
+function erreurChamp($erreurs, $champ) {
+    if (isset($erreurs[$champ])) {
+        return '<p class="erreur">' . e($erreurs[$champ]) . '</p>';
+    }
+    return '';
+}
+
+function tokenCsrf() {
+    if (!isset($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function verifierCsrf($token) {
+    if (!isset($_SESSION['csrf_token']) || empty($token)) {
+        return false;
+    }
+    return hash_equals($_SESSION['csrf_token'], $token);
 }

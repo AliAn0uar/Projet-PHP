@@ -1,26 +1,26 @@
 <?php
-require_once __DIR__ . '/includes/config.php';
-require_once __DIR__ . '/includes/donnees.php';
-require_once __DIR__ . '/includes/fonctions.php';
+require_once 'includes/config.php';
+require_once 'includes/fonctions.php';
+require_once 'includes/requetes.php';
 
 $titrePage = "Accueil";
-$selection = nouveautes($livres);
+$nb_livres = compterLivres($pdo);
+$livres = listerLivres($pdo, 3, 0);
 
-require __DIR__ . '/includes/header.php';
+require 'includes/header.php';
 ?>
 
 <h2>Bienvenue à la <?= NOM_SITE ?></h2>
-<p><?= SLOGAN ?>. Notre catalogue compte actuellement <?= count($livres) ?> ouvrages.</p>
+<p>Nous avons actuellement <?= $nb_livres ?> livres dans la bibliothèque.</p>
 
-<h3>Nos nouveautés</h3>
+<h3>Derniers livres ajoutés</h3>
 <ul>
-    <?php foreach ($selection as $livre): ?>
+    <?php foreach ($livres as $livre): ?>
         <li>
-            <a href="livre.php?id=<?= $livre["id"] ?>"><?= e($livre["titre"]) ?></a> — <strong><?= e($livre["auteur"]) ?></strong>
+            <a href="livre.php?id=<?= $livre['id'] ?>"><?= e($livre['titre']) ?></a>
+            (<?= e($livre['auteur']) ?>)
         </li>
     <?php endforeach; ?>
 </ul>
 
-<p><a href="catalogue.php">Voir tout le catalogue</a></p>
-
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require 'includes/footer.php'; ?>

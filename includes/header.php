@@ -13,14 +13,26 @@
     <p><?= SLOGAN ?></p>
 </header>
 <nav>
-    <?php foreach (($menu ?? []) as $lien => $nom): ?>
-        <a href="<?= $lien ?>" class="<?= $lien === $page ? 'actif' : '' ?>"><?= e($nom) ?></a>
-    <?php endforeach; ?>
+
+    <a href="index.php">Accueil</a>
+    <a href="catalogue.php">Catalogue</a>
+    <a href="contact.php">Contact</a>
 
     <?php if (isset($_SESSION['utilisateur'])): ?>
-        <a href="deconnexion.php">Déconnexion (<?= e($_SESSION['utilisateur']['nom']) ?>)</a>
+        <?php if ($_SESSION['utilisateur']['role'] == 'admin'): ?>
+            <a href="admin-livres.php">Gestion</a>
+        <?php endif; ?>
+
+        <span>Bonjour <?= e($_SESSION['utilisateur']['nom']) ?></span>
+
+        <form method="post" action="deconnexion.php" style="display:inline;">
+            <input type="hidden" name="csrf_token" value="<?= e(tokenCsrf()) ?>">
+            <button type="submit">Déconnexion</button>
+        </form>
     <?php else: ?>
         <a href="connexion.php">Connexion</a>
+        <a href="inscription.php">Inscription</a>
     <?php endif; ?>
+
 </nav>
 <main>
