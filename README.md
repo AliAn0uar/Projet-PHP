@@ -18,7 +18,7 @@ Un site web en PHP et MySQL pour consulter un catalogue de livres et gerer l'inv
 1. Mettre Projet-PHP dans htdocs/.
 2. Creer la base bibliotheque (utf8mb4_unicode_ci) dans phpMyAdmin puis importer sql/base.sql.
 3. Verifier les identifiants dans includes/config.php.
-4. Ouvrir http://localhost/Projet-PHP/.
+4. Ouvrir http://localhost/Projet-PHP/index.php.
 
 ## Comptes de test
 | Role | Email | Mot de passe |
