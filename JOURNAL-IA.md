@@ -1,6 +1,6 @@
 # Journal de bord IA
 
-Notes rapides sur l'utilisation de l'IA et les corrections faites pendant les tests.
+Notes sur l'utilisation de l'IA et les corrections faites pendant les tests.
 
 1. PDO et MySQL
 On a voulu brancher index.php, catalogue.php et livre.php sur la base.
