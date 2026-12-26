@@ -208,7 +208,6 @@ nav button:hover {
   transform: translateY(-1px);
 }
 
-/* Main Content */
 main {
   width: 100%;
   max-width: var(--container-max);
@@ -228,7 +227,7 @@ main > article,
   box-shadow: var(--shadow-sm), var(--inset-highlight);
 }
 
-/* Subtle corner ex-libris frame on primary panels */
+
 main > section::before,
 .card::before {
   content: "";
@@ -269,7 +268,7 @@ main h3 {
   color: var(--ink-primary);
 }
 
-/* Book Cards (Pure-CSS Spine & Bookmark Accent) */
+
 main ul {
   list-style: none;
   padding: 0;
@@ -292,7 +291,6 @@ main ul li {
   transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring), border-color 0.28s var(--ease-spring);
 }
 
-/* Simulated book spine on left edge */
 main ul li::before {
   content: "";
   position: absolute;
@@ -302,7 +300,6 @@ main ul li::before {
   box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.22);
 }
 
-/* Tiny CSS bookmark ribbon on hover */
 main ul li::after {
   content: "";
   position: absolute;
@@ -411,7 +408,7 @@ textarea:focus {
   box-shadow: 0 0 0 4px rgba(124, 29, 24, 0.12);
 }
 
-/* Buttons */
+
 button,
 .btn {
   display: inline-flex;
@@ -457,7 +454,7 @@ button[type="submit"]:active,
   color: #fff;
 }
 
-/* Alerts & Badges */
+
 .alert,
 .erreur,
 .erreurs,
@@ -496,7 +493,7 @@ button[type="submit"]:active,
   border: 1px solid rgba(124, 29, 24, 0.16);
 }
 
-/* Pagination */
+
 .pagination {
   display: flex;
   flex-wrap: wrap;
@@ -525,7 +522,7 @@ button[type="submit"]:active,
   border-color: var(--brand-primary);
 }
 
-/* Footer */
+
 footer {
   margin-top: auto;
   background:
