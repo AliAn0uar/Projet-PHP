@@ -24,7 +24,7 @@ Un site web en PHP et MySQL pour consulter un catalogue de livres et gerer l'inv
 | Role | Email | Mot de passe |
 |---|---|---|
 | admin | [admin@biblio.ma] | [admin123] |
-| Membre | [email-membre] | [usertest123] |
+| Membre | [usertest@gmail.ma] | [usertest123] |
 
 ## Structure de la base de donnees
 - categories : id, nom
